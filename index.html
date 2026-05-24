@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语小镇 — 边玩边学，有人陪伴</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --cream: #FFF8F0;
+    --warm: #FFE8D6;
+    --coral: #FF6B6B;
+    --purple: #6C3FB3;
+    --purple-light: #845EC2;
+    --gold: #FFC75F;
+    --gold-dark: #F0A830;
+    --teal: #00C9A7;
+    --pink: #FF6B9D;
+    --navy: #1A1A2E;
+    --gray: #636E72;
+    --light: #DFE6E9;
+    --card-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    --card-radius: 20px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --bg-gradient: linear-gradient(135deg, #FFF8F0 0%, #FFE8D6 50%, #F0E6FF 100%);
+  }
+  body {
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--navy);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 14px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: var(--transition);
+  }
+  nav.scrolled {
+    background: rgba(255,248,240,0.88);
+    backdrop-filter: blur(24px) saturate(1.4);
+    box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 22px; font-weight: 800;
+    text-decoration: none;
+  }
+  .nav-logo .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--coral), var(--purple));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: #fff;
+  }
+  .nav-logo span { color: var(--navy); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .nav-coin {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,199,95,0.2);
+    border: 1px solid rgba(255,199,95,0.3);
+    padding: 6px 16px 6px 12px;
+    border-radius: 50px;
+    font-size: 14px; font-weight: 700;
+    color: var(--gold-dark);
+  }
+  .btn-link {
+    background: none; border: none;
+    font-size: 15px; font-weight: 600;
+    color: var(--gray); cursor: pointer;
+    padding: 8px 16px; border-radius: 50px;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+  .btn-link:hover { color: var(--purple); background: rgba(108,63,179,0.06); }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 24px;
+    background: linear-gradient(135deg, var(--coral), var(--purple));
+    color: #fff; border: none; border-radius: 50px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    text-decoration: none; transition: var(--transition);
+    box-shadow: 0 4px 16px rgba(108,63,179,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108,63,179,0.35); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 24px;
+    background: transparent; color: var(--purple);
+    border: 2px solid rgba(108,63,179,0.2); border-radius: 50px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: var(--transition);
+  }
+  .btn-outline:hover { border-color: var(--purple); background: rgba(108,63,179,0.04); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 48px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    overflow: hidden;
+  }
+  .hero-bg .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.3;
+    animation: orbFloat 12s ease-in-out infinite alternate;
+  }
+  .hero-bg .orb:nth-child(1) {
+    width: 500px; height: 500px;
+    background: var(--coral);
+    top: -150px; right: -100px;
+  }
+  .hero-bg .orb:nth-child(2) {
+    width: 400px; height: 400px;
+    background: var(--purple);
+    bottom: -100px; left: -100px;
+    animation-delay: -5s;
+  }
+  .hero-bg .orb:nth-child(3) {
+    width: 300px; height: 300px;
+    background: var(--gold);
+    top: 40%; left: 60%;
+    animation-delay: -10s;
+  }
+  @keyframes orbFloat {
+    0% { transform: translate(0,0) scale(1); }
+    100% { transform: translate(40px,-40px) scale(1.15); }
+  }
+
+  .hero-grid {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-left { min-width: 0; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(108,63,179,0.08);
+    border: 1px solid rgba(108,63,179,0.12);
+    padding: 6px 14px; border-radius: 50px;
+    font-size: 13px; font-weight: 600; color: var(--purple);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 900; line-height: 1.12;
+    margin-bottom: 16px;
+  }
+  .hero h1 .gradient {
+    background: linear-gradient(135deg, var(--coral), var(--gold), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: gradShift 4s ease-in-out infinite;
+  }
+  @keyframes gradShift {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .hero-sub {
+    font-size: 18px; color: var(--gray); line-height: 1.8;
+    margin-bottom: 32px; max-width: 520px;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+  .hero-btns .btn-primary { padding: 14px 32px; font-size: 17px; }
+  .hero-btns .btn-outline { padding: 14px 28px; font-size: 17px; }
+  .hero-social-proof {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: var(--gray);
+  }
+  .hero-avatars { display: flex; }
+  .hero-avatars span {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 2px solid #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; margin-right: -10px;
+    background: var(--light);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  /* Hero Right - Interactive Card */
+  .hero-card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 16px 64px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.6);
+    animation: cardFloat 3s ease-in-out infinite;
+  }
+  @keyframes cardFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .hero-card .card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+  }
+  .hero-card .card-level {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-card .card-level .lv-num {
+    font-size: 32px; font-weight: 900;
+    background: linear-gradient(135deg, var(--coral), var(--purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-card .card-level .lv-label { font-size: 13px; color: var(--gray); }
+  .hero-card .card-coins {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,199,95,0.2);
+    padding: 6px 14px; border-radius: 50px;
+    font-size: 15px; font-weight: 700; color: var(--gold-dark);
+  }
+  .hero-card .xp-row { margin-bottom: 12px; }
+  .hero-card .xp-row .xp-label {
+    display: flex; justify-content: space-between;
+    font-size: 13px; font-weight: 600; margin-bottom: 6px;
+  }
+  .hero-card .xp-row .xp-bar {
+    height: 10px; background: var(--light); border-radius: 5px; overflow: hidden;
+  }
+  .hero-card .xp-row .xp-fill {
+    height: 100%; width: 62%;
+    background: linear-gradient(90deg, var(--gold), var(--coral), var(--purple));
+    background-size: 200% 100%;
+    animation: xpShimmer 2s ease-in-out infinite;
+    border-radius: 5px; transition: width 1s;
+  }
+  @keyframes xpShimmer {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .hero-card .streak-row {
+    display: flex; gap: 8px; margin-bottom: 20px;
+  }
+  .hero-card .streak-item {
+    flex: 1; text-align: center;
+    padding: 8px; border-radius: 10px;
+    background: rgba(0,0,0,0.02);
+    font-size: 12px; color: var(--gray);
+  }
+  .hero-card .streak-item.active {
+    background: rgba(255,199,95,0.15);
+    color: var(--gold-dark);
+    font-weight: 600;
+  }
+  .hero-card .streak-item .s-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+  .hero-card .action-btn {
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, var(--coral), var(--purple));
+    border: none; border-radius: 14px;
+    color: #fff; font-size: 16px; font-weight: 700;
+    cursor: pointer; transition: var(--transition);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .hero-card .action-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108,63,179,0.3); }
+  .hero-card .action-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .hero-card .mini-features {
+    display: flex; gap: 8px; margin-top: 14px;
+  }
+  .hero-card .mini-features span {
+    flex: 1; text-align: center; font-size: 12px; color: var(--gray);
+    padding: 6px; border-radius: 8px; background: rgba(0,0,0,0.02);
+  }
+
+  /* ===== Trusted By ===== */
+  .trusted {
+    padding: 40px 48px; text-align: center;
+    position: relative; z-index: 1;
+  }
+  .trusted p { font-size: 13px; color: var(--gray); margin-bottom: 16px; letter-spacing: 1px; }
+  .trusted-logos {
+    display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+  }
+  .trusted-logos span {
+    font-size: 14px; color: #b0b0b0; font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* ===== Section Common ===== */
+  section { padding: 90px 48px; position: relative; z-index: 1; }
+  .section-center { text-align: center; }
+  .section-tag {
+    display: inline-block;
+    font-size: 12px; font-weight: 700;
+    color: var(--coral);
+    background: rgba(255,107,107,0.08);
+    padding: 4px 14px; border-radius: 50px;
+    letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 800; margin-bottom: 14px;
+  }
+  .section-desc {
+    color: var(--gray); font-size: 16px;
+    max-width: 560px; line-height: 1.7;
+    margin: 0 auto 48px;
+  }
+
+  /* ===== FEATURES ===== */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .f-card {
+    background: #fff;
+    border-radius: var(--card-radius);
+    padding: 24px 20px;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    cursor: default;
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.03);
+  }
+  .f-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .f-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin: 0 auto 12px;
+  }
+  .f-icon.c1 { background: rgba(255,107,107,0.1); }
+  .f-icon.c2 { background: rgba(108,63,179,0.1); }
+  .f-icon.c3 { background: rgba(0,201,167,0.1); }
+  .f-icon.c4 { background: rgba(255,199,95,0.15); }
+  .f-icon.c5 { background: rgba(255,107,157,0.1); }
+  .f-icon.c6 { background: rgba(108,63,179,0.08); }
+  .f-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .f-card p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+  /* ===== PRICING ===== */
+  .pricing {
+    background: linear-gradient(180deg, var(--cream) 0%, #fff 100%);
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .p-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 36px 28px;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    border: 2px solid transparent;
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+  .p-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.12); }
+  .p-card.featured {
+    border-color: var(--gold);
+    box-shadow: 0 8px 40px rgba(255,199,95,0.15);
+  }
+  .p-card.featured::before {
+    content: '🔥 最受欢迎';
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: #fff; font-size: 12px; font-weight: 700;
+    padding: 4px 18px; border-radius: 50px;
+  }
+  .p-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 700;
+    padding: 4px 12px; border-radius: 50px;
+    margin-bottom: 16px; width: fit-content;
+  }
+  .p-badge.free { background: rgba(0,201,167,0.1); color: var(--teal); }
+  .p-badge.vip { background: rgba(255,199,95,0.15); color: var(--gold-dark); }
+  .p-badge.pro { background: rgba(108,63,179,0.1); color: var(--purple); }
+
+  .p-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .p-card .p-sub { font-size: 14px; color: var(--gray); margin-bottom: 20px; }
+  .p-card .p-price {
+    font-size: 40px; font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .p-card .p-price .currency { font-size: 20px; }
+  .p-card .p-price .period { font-size: 16px; font-weight: 500; color: var(--gray); }
+  .p-card .p-original {
+    font-size: 14px; color: #bbb;
+    text-decoration: line-through;
+    margin-bottom: 20px;
+  }
+  .p-features { list-style: none; margin-bottom: 24px; flex: 1; }
+  .p-features li {
+    font-size: 14px; color: var(--gray);
+    padding: 8px 0;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+  .p-features li:last-child { border-bottom: none; }
+  .p-features li .check { color: var(--teal); font-weight: 700; }
+  .p-features li .cross { color: #ddd; }
+  .p-card .p-btn {
+    width: 100%; padding: 14px;
+    border: none; border-radius: 14px;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    transition: var(--transition);
+  }
+  .p-card .p-btn.primary {
+    background: linear-gradient(135deg, var(--coral), var(--purple));
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(108,63,179,0.2);
+  }
+  .p-card .p-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108,63,179,0.3); }
+  .p-card .p-btn.outline {
+    background: transparent;
+    color: var(--purple);
+    border: 2px solid rgba(108,63,179,0.15);
+  }
+  .p-card .p-btn.outline:hover { border-color: var(--purple); }
+
+  /* ===== COINS SYSTEM ===== */
+  .coins-section {
+    background: #fff;
+  }
+  .coins-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 900px; margin: 0 auto;
+  }
+  .coin-card {
+    text-align: center;
+    padding: 28px 20px;
+    border-radius: var(--card-radius);
+    background: var(--cream);
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.03);
+  }
+  .coin-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow); }
+  .coin-card .cc-icon { font-size: 36px; margin-bottom: 8px; }
+  .coin-card .cc-value { font-size: 28px; font-weight: 900; color: var(--gold-dark); }
+  .coin-card .cc-label { font-size: 13px; color: var(--gray); margin-top: 4px; }
+  .coin-card .cc-desc { font-size: 12px; color: var(--gray); margin-top: 8px; line-height: 1.5; }
+
+  /* ===== CTA BANNER ===== */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--coral), var(--purple));
+    border-radius: 32px;
+    margin: 0 48px 48px;
+    padding: 72px 48px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.12) 0%, transparent 60%);
+  }
+  .cta-banner h2 {
+    font-size: clamp(28px, 3.5vw, 42px);
+    color: #fff; font-weight: 800;
+    position: relative; margin-bottom: 12px;
+  }
+  .cta-banner p {
+    color: rgba(255,255,255,0.85);
+    font-size: 17px; max-width: 500px;
+    margin: 0 auto 28px; position: relative; line-height: 1.7;
+  }
+  .cta-banner .btn-primary {
+    background: #fff; color: var(--purple);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    position: relative; padding: 14px 36px; font-size: 17px;
+  }
+  .cta-banner .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  }
+  .cta-floats {
+    position: absolute; inset: 0;
+    pointer-events: none; overflow: hidden;
+  }
+  .cta-floats span {
+    position: absolute; font-size: 28px; opacity: 0.15;
+    animation: heroFloat 8s ease-in-out infinite;
+  }
+  .cta-floats span:nth-child(1) { top: 10%; left: 8%; }
+  .cta-floats span:nth-child(2) { top: 20%; right: 12%; animation-delay: -2s; }
+  .cta-floats span:nth-child(3) { bottom: 15%; left: 15%; animation-delay: -4s; }
+  .cta-floats span:nth-child(4) { bottom: 20%; right: 8%; animation-delay: -6s; }
+
+  @keyframes heroFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 40px 48px;
+    text-align: center; color: var(--gray); font-size: 14px;
+  }
+  footer .links {
+    display: flex; justify-content: center; gap: 24px;
+    margin-bottom: 12px; flex-wrap: wrap;
+  }
+  footer .links a {
+    color: var(--gray); text-decoration: none; transition: var(--transition);
+    font-size: 14px;
+  }
+  footer .links a:hover { color: var(--purple); }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 24px;
+    padding: 40px 36px 32px;
+    width: 100%; max-width: 420px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+    animation: modalPop 0.3s ease;
+    position: relative;
+  }
+  @keyframes modalPop {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 20px;
+    background: none; border: none;
+    font-size: 24px; color: var(--gray); cursor: pointer;
+    transition: var(--transition);
+  }
+  .modal-close:hover { color: var(--navy); }
+  .modal h2 {
+    font-size: 24px; font-weight: 800; margin-bottom: 6px;
+  }
+  .modal .modal-sub {
+    font-size: 14px; color: var(--gray); margin-bottom: 28px;
+  }
+  .modal .field {
+    margin-bottom: 16px;
+  }
+  .modal .field label {
+    display: block; font-size: 13px; font-weight: 600;
+    margin-bottom: 6px; color: var(--navy);
+  }
+  .modal .field input {
+    width: 100%; padding: 12px 16px;
+    border: 2px solid var(--light); border-radius: 12px;
+    font-size: 15px; outline: none; transition: var(--transition);
+    background: var(--cream);
+  }
+  .modal .field input:focus {
+    border-color: var(--purple); background: #fff;
+  }
+  .modal .modal-btn {
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, var(--coral), var(--purple));
+    color: #fff; border: none; border-radius: 14px;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    transition: var(--transition); margin-top: 8px;
+  }
+  .modal .modal-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108,63,179,0.3); }
+  .modal .modal-switch {
+    text-align: center; margin-top: 18px;
+    font-size: 14px; color: var(--gray);
+  }
+  .modal .modal-switch a {
+    color: var(--purple); font-weight: 600;
+    cursor: pointer; text-decoration: none;
+  }
+  .modal .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 20px 0;
+    color: var(--gray); font-size: 13px;
+  }
+  .modal .divider::before,
+  .modal .divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--light);
+  }
+  .modal .social-btns {
+    display: flex; gap: 12px;
+  }
+  .modal .social-btns button {
+    flex: 1; padding: 10px;
+    border: 2px solid var(--light); border-radius: 12px;
+    background: #fff; font-size: 20px; cursor: pointer;
+    transition: var(--transition);
+  }
+  .modal .social-btns button:hover { border-color: var(--gray); }
+
+  /* ===== Toast ===== */
+  .toast {
+    position: fixed; top: 80px; left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: #fff; padding: 12px 28px;
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    font-size: 15px; font-weight: 600;
+    opacity: 0; transition: var(--transition);
+    z-index: 3000; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ===== Payment Modal ===== */
+  .payment-options {
+    display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;
+  }
+  .payment-option {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px;
+    border: 2px solid var(--light); border-radius: 14px;
+    cursor: pointer; transition: var(--transition);
+    background: #fff;
+  }
+  .payment-option:hover { border-color: var(--purple-light); }
+  .payment-option.selected { border-color: var(--purple); background: rgba(108,63,179,0.04); }
+  .payment-option .po-icon { font-size: 24px; }
+  .payment-option .po-info { flex: 1; }
+  .payment-option .po-name { font-weight: 700; font-size: 15px; }
+  .payment-option .po-desc { font-size: 12px; color: var(--gray); }
+  .payment-option .po-price { font-weight: 800; font-size: 18px; color: var(--purple); }
+
+  /* ===== Responsive ===== */
+  .mobile-toggle {
+    display: none; background: none; border: none;
+    font-size: 28px; cursor: pointer; color: var(--navy); padding: 4px;
+  }
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-card { max-width: 480px; margin: 0 auto; }
+    .hero { padding: 90px 24px 40px; }
+    .hero h1 { text-align: center; }
+    .hero-sub { text-align: center; margin-left: auto; margin-right: auto; }
+    .hero-btns { justify-content: center; }
+    .hero-social-proof { justify-content: center; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 12px 20px; }
+    .nav-links { display: none; }
+    .mobile-toggle { display: block; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: fixed; top: 60px; left: 0; right: 0;
+      background: rgba(255,248,240,0.98);
+      backdrop-filter: blur(20px);
+      padding: 20px 24px; gap: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    section { padding: 60px 20px; }
+    .hero { padding: 80px 20px 32px; }
+    .hero-card { padding: 24px; }
+    .cta-banner { margin: 0 20px 20px; padding: 48px 24px; border-radius: 20px; }
+    .trusted { padding: 24px 20px; }
+    .trusted-logos { gap: 24px; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    footer { padding: 24px 20px; }
+    .modal { padding: 28px 24px 24px; }
+    .p-card.featured::before { font-size: 11px; padding: 3px 14px; }
+  }
+  .nav-right .nav-links {
+    display: flex; gap: 8px; align-items: center; list-style: none;
+  }
+  @media (max-width: 768px) {
+    .nav-right .nav-links { display: none; }
+    .nav-right .nav-links.open { display: flex; }
+  }
+
+  /* ===== SHOWCASE CAROUSEL — PREMIUM CINEMATIC ===== */
+  .showcase {
+    padding: 30px 48px 60px;
+    position: relative; z-index: 1;
+    background: linear-gradient(180deg, var(--cream) 0%, #f5f0ff 100%);
+  }
+  .showcase-header {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1200px; margin: 0 auto 24px;
+  }
+  .showcase-header .sh-left { display: flex; align-items: center; gap: 14px; }
+  .showcase-header .sh-left .sh-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--coral), var(--purple));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: #fff;
+    box-shadow: 0 4px 12px rgba(108,63,179,0.2);
+  }
+  .showcase-header h2 { font-size: 22px; font-weight: 800; }
+  .showcase-header .sh-desc { font-size: 13px; color: var(--gray); margin-top: 2px; }
+  .showcase-nav { display: flex; gap: 8px; }
+  .showcase-nav button {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 2px solid rgba(108,63,179,0.1); background: #fff;
+    font-size: 18px; cursor: pointer;
+    transition: var(--transition);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gray);
+  }
+  .showcase-nav button:hover {
+    border-color: var(--purple); color: var(--purple);
+    box-shadow: 0 4px 16px rgba(108,63,179,0.15);
+    transform: scale(1.05);
+  }
+  .showcase-track-wrapper {
+    max-width: 1200px; margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    border-radius: 24px;
+  }
+  .showcase-track {
+    display: flex; gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 8px 4px 20px;
+    cursor: grab;
+  }
+  .showcase-track::-webkit-scrollbar { display: none; }
+  .showcase-track.dragging { cursor: grabbing; scroll-snap-type: none; }
+  .showcase-track.dragging .sc-card { pointer-events: none; }
+
+  /* --- Card Base --- */
+  .sc-card {
+    flex: 0 0 calc((100% - 36px) / 3);
+    min-width: 300px;
+    scroll-snap-align: start;
+    border-radius: 20px;
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    position: relative;
+    background: #fff;
+  }
+  .sc-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+
+  /* --- Cinematic Banner --- */
+  .sc-card .sc-banner {
+    height: 170px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Dark gradient overlay at bottom for text readability */
+  .sc-card .sc-banner::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.7) 100%);
+    z-index: 2;
+  }
+
+  /* --- Scene art (CSS-created cinematic scenes) --- */
+  .sc-scene {
+    position: absolute; inset: 0;
+    overflow: hidden;
+  }
+
+  /* Base gradient for each card — rich cinematic palettes */
+  .sc-card:nth-child(1) .sc-banner { background: #0a0a2e; }
+  .sc-card:nth-child(2) .sc-banner { background: #1a0a2e; }
+  .sc-card:nth-child(3) .sc-banner { background: #0a1a2e; }
+  .sc-card:nth-child(4) .sc-banner { background: #0a0a1e; }
+  .sc-card:nth-child(5) .sc-banner { background: #1e0a2e; }
+  .sc-card:nth-child(6) .sc-banner { background: #0a1e1e; }
+  .sc-card:nth-child(7) .sc-banner { background: #2e1a0a; }
+  .sc-card:nth-child(8) .sc-banner { background: #0a1a2e; }
+
+  /* Scene gradient orbs */
+  .sc-scene .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.5;
+  }
+  .sc-card:nth-child(1) .sc-scene .orb:nth-child(1) { width: 200px; height: 200px; background: #667eea; top: -60px; right: -40px; }
+  .sc-card:nth-child(1) .sc-scene .orb:nth-child(2) { width: 150px; height: 150px; background: #764ba2; bottom: -30px; left: -30px; }
+  .sc-card:nth-child(2) .sc-scene .orb:nth-child(1) { width: 200px; height: 200px; background: #f5576c; top: -50px; left: -50px; }
+  .sc-card:nth-child(2) .sc-scene .orb:nth-child(2) { width: 160px; height: 160px; background: #f093fb; bottom: -40px; right: -30px; }
+  .sc-card:nth-child(3) .sc-scene .orb:nth-child(1) { width: 180px; height: 180px; background: #4facfe; top: -40px; right: -30px; }
+  .sc-card:nth-child(3) .sc-scene .orb:nth-child(2) { width: 200px; height: 200px; background: #00f2fe; bottom: -60px; left: -40px; opacity: 0.3; }
+  .sc-card:nth-child(4) .sc-scene .orb:nth-child(1) { width: 160px; height: 160px; background: #43e97b; top: -30px; left: 20%; }
+  .sc-card:nth-child(4) .sc-scene .orb:nth-child(2) { width: 220px; height: 220px; background: #38f9d7; bottom: -50px; right: -40px; opacity: 0.3; }
+  .sc-card:nth-child(5) .sc-scene .orb:nth-child(1) { width: 180px; height: 180px; background: #fa709a; top: -40px; left: -20px; }
+  .sc-card:nth-child(5) .sc-scene .orb:nth-child(2) { width: 150px; height: 150px; background: #fee140; bottom: -30px; right: -20px; opacity: 0.4; }
+  .sc-card:nth-child(6) .sc-scene .orb:nth-child(1) { width: 200px; height: 200px; background: #a18cd1; top: -60px; right: -30px; }
+  .sc-card:nth-child(6) .sc-scene .orb:nth-child(2) { width: 160px; height: 160px; background: #fbc2eb; bottom: -40px; left: -20px; }
+  .sc-card:nth-child(7) .sc-scene .orb:nth-child(1) { width: 180px; height: 180px; background: #fccb90; top: -50px; right: -20px; }
+  .sc-card:nth-child(7) .sc-scene .orb:nth-child(2) { width: 160px; height: 160px; background: #d57eeb; bottom: -30px; left: -30px; }
+  .sc-card:nth-child(8) .sc-scene .orb:nth-child(1) { width: 200px; height: 200px; background: #96fbc4; top: -40px; left: -40px; opacity: 0.4; }
+  .sc-card:nth-child(8) .sc-scene .orb:nth-child(2) { width: 180px; height: 180px; background: #4facfe; bottom: -50px; right: -30px; }
+
+  /* --- Tech grid pattern overlay --- */
+  .sc-grid {
+    position: absolute; inset: 0; z-index: 1;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  /* --- Cinematic cutout figure (CSS silhouette art) --- */
+  .sc-figure {
+    position: absolute; z-index: 1;
+    bottom: 10px;
+    font-size: 0;
+    display: flex; align-items: flex-end; justify-content: center;
+    gap: 0;
+    pointer-events: none;
+  }
+  .sc-figure .person {
+    display: inline-block;
+    border-radius: 50% 50% 0 0;
+    position: relative;
+    opacity: 0.9;
+  }
+  .sc-figure .person::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 50%;
+    transform: translateX(-50%);
+    width: 140%; height: 20px;
+    border-radius: 50%;
+    filter: blur(16px);
+  }
+
+  /* Each card's figure is positioned differently */
+  .sc-card:nth-child(1) .sc-figure { right: 15%; }
+  .sc-card:nth-child(2) .sc-figure { left: 20%; bottom: 5px; }
+  .sc-card:nth-child(3) .sc-figure { right: 10%; }
+  .sc-card:nth-child(4) .sc-figure { left: 30%; }
+  .sc-card:nth-child(5) .sc-figure { right: 25%; }
+  .sc-card:nth-child(6) .sc-figure { left: 15%; }
+  .sc-card:nth-child(7) .sc-figure { right: 20%; bottom: 5px; }
+  .sc-card:nth-child(8) .sc-figure { left: 25%; }
+
+  /* Card-specific scene name labels */
+  .sc-scene-label {
+    position: absolute;
+    z-index: 3;
+    bottom: 16px; left: 18px;
+    color: #fff;
+    pointer-events: none;
+  }
+  .sc-scene-label .sl-title {
+    font-size: 13px; font-weight: 700;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    letter-spacing: 0.5px;
+  }
+  .sc-scene-label .sl-sub {
+    font-size: 10px; font-weight: 500;
+    opacity: 0.7;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    margin-top: 2px;
+    letter-spacing: 2px;
+  }
+  /* Badge top-right of banner */
+  .sc-badge {
+    position: absolute;
+    z-index: 3;
+    top: 12px; right: 12px;
+    font-size: 10px; font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.1);
+    letter-spacing: 0.5px;
+    pointer-events: none;
+  }
+
+  /* --- Anime / movie character silhouettes using CSS art --- */
+  /* Each person is built with divs — abstract anime/cinema character shapes */
+  .silhouette {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .silhouette .head {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  .silhouette .body {
+    width: 36px; height: 40px;
+    border-radius: 10px 10px 6px 6px;
+    margin-top: -4px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .silhouette .body .arm {
+    position: absolute;
+    width: 12px; height: 30px;
+    border-radius: 6px;
+    top: 4px;
+  }
+  .silhouette .body .arm.left { left: -8px; transform: rotate(10deg); }
+  .silhouette .body .arm.right { right: -8px; transform: rotate(-10deg); }
+  .silhouette .body .leg {
+    position: absolute;
+    width: 11px; height: 26px;
+    border-radius: 5px;
+    bottom: -22px;
+  }
+  .silhouette .body .leg.left { left: 5px; transform: rotate(5deg); }
+  .silhouette .body .leg.right { right: 5px; transform: rotate(-5deg); }
+
+  .silhouette.tall .body { height: 50px; }
+  .silhouette.tall .head { width: 32px; height: 32px; }
+
+  /* Character glow */
+  .silhouette .glow {
+    position: absolute;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    filter: blur(20px);
+    opacity: 0.35;
+    top: 10px;
+    z-index: 0;
+  }
+
+  /* Each card's silhouettes get distinct colors */
+  .sc-card:nth-child(1) .silhouette .head,
+  .sc-card:nth-child(1) .silhouette .body,
+  .sc-card:nth-child(1) .silhouette .body .arm,
+  .sc-card:nth-child(1) .silhouette .body .leg { background: rgba(180, 200, 255, 0.85); }
+  .sc-card:nth-child(2) .silhouette .head,
+  .sc-card:nth-child(2) .silhouette .body,
+  .sc-card:nth-child(2) .silhouette .body .arm,
+  .sc-card:nth-child(2) .silhouette .body .leg { background: rgba(255, 180, 200, 0.85); }
+  .sc-card:nth-child(3) .silhouette .head,
+  .sc-card:nth-child(3) .silhouette .body,
+  .sc-card:nth-child(3) .silhouette .body .arm,
+  .sc-card:nth-child(3) .silhouette .body .leg { background: rgba(150, 200, 255, 0.85); }
+  .sc-card:nth-child(4) .silhouette .head,
+  .sc-card:nth-child(4) .silhouette .body,
+  .sc-card:nth-child(4) .silhouette .body .arm,
+  .sc-card:nth-child(4) .silhouette .body .leg { background: rgba(130, 255, 200, 0.8); }
+  .sc-card:nth-child(5) .silhouette .head,
+  .sc-card:nth-child(5) .silhouette .body,
+  .sc-card:nth-child(5) .silhouette .body .arm,
+  .sc-card:nth-child(5) .silhouette .body .leg { background: rgba(255, 200, 130, 0.85); }
+  .sc-card:nth-child(6) .silhouette .head,
+  .sc-card:nth-child(6) .silhouette .body,
+  .sc-card:nth-child(6) .silhouette .body .arm,
+  .sc-card:nth-child(6) .silhouette .body .leg { background: rgba(200, 180, 255, 0.85); }
+  .sc-card:nth-child(7) .silhouette .head,
+  .sc-card:nth-child(7) .silhouette .body,
+  .sc-card:nth-child(7) .silhouette .body .arm,
+  .sc-card:nth-child(7) .silhouette .body .leg { background: rgba(255, 200, 150, 0.85); }
+  .sc-card:nth-child(8) .silhouette .head,
+  .sc-card:nth-child(8) .silhouette .body,
+  .sc-card:nth-child(8) .silhouette .body .arm,
+  .sc-card:nth-child(8) .silhouette .body .leg { background: rgba(150, 220, 255, 0.85); }
+
+  /* --- Floating tech elements (inside banner) --- */
+  .sc-tech {
+    position: absolute; z-index: 1;
+    pointer-events: none;
+  }
+  .sc-tech .dot {
+    position: absolute;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    animation: dotPulse 2s ease-in-out infinite;
+  }
+  .sc-tech .dot:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; }
+  .sc-tech .dot:nth-child(2) { top: 30%; right: 25%; animation-delay: -0.5s; }
+  .sc-tech .dot:nth-child(3) { top: 15%; right: 35%; animation-delay: -1s; }
+  .sc-tech .dot:nth-child(4) { bottom: 35%; left: 10%; animation-delay: -1.5s; }
+  .sc-tech .dot:nth-child(5) { bottom: 30%; right: 15%; animation-delay: -2s; }
+  .sc-tech .line {
+    position: absolute;
+    background: rgba(255,255,255,0.06);
+  }
+  .sc-tech .line.h { height: 1px; }
+  .sc-tech .line.v { width: 1px; }
+
+  @keyframes dotPulse {
+    0%,100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.5); }
+  }
+
+  /* --- Scan line effect --- */
+  .sc-scanline {
+    position: absolute; inset: 0; z-index: 1;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.015) 2px,
+      rgba(255,255,255,0.015) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* --- Floating particle emojis in scene (small subtle accents) --- */
+  .sc-particle {
+    position: absolute; z-index: 1;
+    font-size: 10px; opacity: 0.2;
+    animation: particleRise 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .sc-particle:nth-child(1) { top: 40%; left: 10%; animation-delay: 0s; }
+  .sc-particle:nth-child(2) { top: 20%; right: 20%; animation-delay: -1.5s; }
+  .sc-particle:nth-child(3) { bottom: 30%; left: 30%; animation-delay: -3s; }
+
+  @keyframes particleRise {
+    0%,100% { transform: translateY(0) scale(1); opacity: 0.2; }
+    50% { transform: translateY(-20px) scale(1.2); opacity: 0.4; }
+  }
+
+  /* --- Card Body --- */
+  .sc-card .sc-body {
+    padding: 18px 22px 22px;
+    background: #fff;
+  }
+  .sc-card .sc-body .sc-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 700;
+    padding: 3px 12px; border-radius: 50px;
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+  }
+  .sc-card .sc-body h4 { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: #1a1a2e; }
+  .sc-card .sc-body p { font-size: 13px; color: var(--gray); line-height: 1.7; margin-bottom: 14px; }
+  .sc-card .sc-body .sc-stats {
+    display: flex; gap: 18px; font-size: 12px; color: var(--gray);
+    padding-top: 12px; border-top: 1px solid rgba(0,0,0,0.04);
+  }
+  .sc-card .sc-body .sc-stats span { display: flex; align-items: center; gap: 4px; }
+  .sc-card .sc-body .sc-action {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 13px; font-weight: 600; color: var(--purple);
+    text-decoration: none; margin-top: 8px;
+    transition: var(--transition);
+    position: relative;
+  }
+  .sc-card .sc-body .sc-action::after {
+    content: '';
+    position: absolute; bottom: -1px; left: 0;
+    width: 0; height: 2px;
+    background: var(--purple);
+    transition: var(--transition);
+    border-radius: 1px;
+  }
+  .sc-card .sc-body .sc-action:hover { gap: 8px; }
+  .sc-card .sc-body .sc-action:hover::after { width: 100%; }
+
+  /* Tag colors */
+  .sc-card:nth-child(1) .sc-body .sc-tag { background: rgba(102,126,234,0.1); color: #5b6abf; }
+  .sc-card:nth-child(2) .sc-body .sc-tag { background: rgba(245,87,108,0.1); color: #d94a5e; }
+  .sc-card:nth-child(3) .sc-body .sc-tag { background: rgba(79,172,254,0.1); color: #3d8fd6; }
+  .sc-card:nth-child(4) .sc-body .sc-tag { background: rgba(67,233,123,0.12); color: #27ae60; }
+  .sc-card:nth-child(5) .sc-body .sc-tag { background: rgba(250,112,154,0.1); color: #d95a7a; }
+  .sc-card:nth-child(6) .sc-body .sc-tag { background: rgba(161,140,209,0.1); color: #7d6bb0; }
+  .sc-card:nth-child(7) .sc-body .sc-tag { background: rgba(213,126,235,0.1); color: #b85cc4; }
+  .sc-card:nth-child(8) .sc-body .sc-tag { background: rgba(150,251,196,0.15); color: #27ae60; }
+
+  /* --- Dots --- */
+  .sc-dots {
+    display: flex; justify-content: center; gap: 6px;
+    margin-top: 18px;
+  }
+  .sc-dots button {
+    width: 8px; height: 8px; border-radius: 50%;
+    border: none; background: var(--light);
+    cursor: pointer; transition: var(--transition);
+    padding: 0;
+  }
+  .sc-dots button.active {
+    width: 24px; border-radius: 4px;
+    background: linear-gradient(90deg, var(--coral), var(--purple));
+  }
+
+  @media (max-width: 1024px) {
+    .sc-card { flex: 0 0 calc((100% - 18px) / 2); min-width: 260px; }
+    .sc-card .sc-banner { height: 150px; }
+  }
+  @media (max-width: 640px) {
+    .showcase { padding: 20px 16px 40px; }
+    .sc-card { flex: 0 0 85%; min-width: 240px; }
+    .sc-card .sc-banner { height: 140px; }
+    .showcase-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .showcase-nav { display: none; }
+  }
+</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+</head>
+<body>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Nav -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <span class="logo-icon">🎮</span>
+    <span>英语小镇</span>
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features" class="btn-link">特色</a></li>
+      <li><a href="#pricing" class="btn-link">会员</a></li>
+    </ul>
+    <span class="nav-coin">🪙 <span id="navCoins">128</span></span>
+    <button class="btn-outline" onclick="openModal('login')" style="padding:8px 18px;font-size:14px;">登录</button>
+    <button class="btn-primary" onclick="openModal('register')" style="padding:8px 20px;font-size:14px;">✨ 免费注册</button>
+    <button class="mobile-toggle" id="mobileToggle">☰</button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-badge">🎮 超过 <strong>50,000+</strong> 人正在快乐学英语</div>
+      <h1>
+        学英语不用<br>
+        <span class="gradient">死记硬背</span><br>
+        边玩就会了
+      </h1>
+      <p class="hero-sub">
+        配音闯关 · 好友组队 · AI纠音 · 成就收集<br>
+        把枯燥学习变成游戏，玩着玩着口语就提升了
+      </p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="openModal('register')">🎮 免费开始玩 →</button>
+        <button class="btn-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">▶ 看看怎么玩</button>
+      </div>
+      <div class="hero-social-proof">
+        <div class="hero-avatars">
+          <span>🎧</span>
+          <span>📚</span>
+          <span>🎤</span>
+          <span>💪</span>
+        </div>
+        <span>已有 <strong style="color:var(--purple);">50,000+</strong> 学友加入</span>
+      </div>
+    </div>
+
+    <!-- Hero Right Interactive Card -->
+    <div class="hero-card">
+      <div class="card-header">
+        <div class="card-level">
+          <span class="lv-num" id="heroLevel">12</span>
+          <div>
+            <div style="font-weight:700;font-size:15px;" id="heroLevelTitle">清音进阶期</div>
+            <div class="lv-label">🎯 下一级需 800 XP</div>
+          </div>
+        </div>
+        <div class="card-coins">🪙 <span id="heroCoins">128</span></div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-label"><span>⚡ 升级进度</span><span id="heroXpText">495 / 800 XP</span></div>
+        <div class="xp-bar"><div class="xp-fill" id="heroXpFill" style="width:62%"></div></div>
+      </div>
+      <div class="streak-row">
+        <div class="streak-item active"><span class="s-icon">🔥</span>连续 5 天</div>
+        <div class="streak-item"><span class="s-icon">📅</span>本月 18 天</div>
+        <div class="streak-item active"><span class="s-icon">🏆</span>排名 #128</div>
+      </div>
+      <button class="action-btn" id="heroActionBtn">🎤 今日口语打卡 +50XP</button>
+      <div class="mini-features">
+        <span>🎬 配音闯关</span>
+        <span>🤖 AI 纠音</span>
+        <span>👥 组队学习</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Showcase Carousel — CINEMATIC ===== -->
+<section class="showcase">
+  <div class="showcase-header">
+    <div class="sh-left">
+      <span class="sh-icon">🎬</span>
+      <div>
+        <h2>趣味学习现场</h2>
+        <div class="sh-desc">左右滑动看看别人怎么玩 — 每一个都是真实的英语学习场景</div>
+      </div>
+    </div>
+    <div class="showcase-nav">
+      <button onclick="scrollShowcase(-1)" aria-label="左滑">‹</button>
+      <button onclick="scrollShowcase(1)" aria-label="右滑">›</button>
+    </div>
+  </div>
+  <div class="showcase-track-wrapper">
+    <div class="showcase-track" id="showcaseTrack">
+
+      <!-- Card 1 — 影视配音 -->
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-scene">
+            <div class="orb"></div><div class="orb"></div>
+          </div>
+          <div class="sc-grid"></div>
+          <div class="sc-scanline"></div>
+          <div class="sc-tech">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <span class="sc-particle">🎬</span>
+          <span class="sc-particle">✨</span>
+          <span class="sc-particle">🎭</span>
+          <div class="sc-figure">
+            <div class="silhouette tall">
+              <div class="glow"></div>
+              <div class="head"></div>
+              <div class="body">
+                <span class="arm left"></span>
+                <span class="arm right"></span>
+              </div>
+            </div>
+          </div>
+          <span class="sc-badge">🎬 热门推荐</span>
+          <div class="sc-scene-label">
+            <div class="sl-title">给《疯狂动物城》配音</div>
+            <div class="sl-sub">ANIME DUBBING</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <span class="sc-tag">🔥 1.2k 人参与</span>
+          <h4>AI 智能打分 + 逐句纠音</h4>
+          <p>选你最爱电影片段，分句跟读 + AI 实时评分，配完一键发布到广场收获点赞。</p>
+          <div class="sc-stats">
+            <span>❤️ 2.3k</span>
+            <span>🎯 评分 4.8</span>
+            <span>⏱ 5min</span>
+          </div>
+          <a class="sc-action" href="#" onclick="openModal('register');return false;">免费试配 →</a>
+        </div>
+      </div>
+
+      <!-- Card 2 — 消消乐背单词 -->
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-scene">
+            <div class="orb"></div><div class="orb"></div>
+          </div>
+          <div class="sc-grid"></div>
+          <div class="sc-scanline"></div>
+          <div class="sc-tech">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <span class="sc-particle">🧩</span>
+          <span class="sc-particle">⭐</span>
+          <span class="sc-particle">🎨</span>
+          <div class="sc-figure">
+            <div class="silhouette">
+              <div class="glow"></div>
+              <div class="head"></div>
+              <div class="body">
+                <span class="arm left"></span>
+                <span class="arm right"></span>
+                <span class="leg left"></span>
+                <span class="leg right"></span>
+              </div>
+            </div>
+          </div>
+          <span class="sc-badge">🧩 闯关</span>
+          <div class="sc-scene-label">
+            <div class="sl-title">消消乐背单词</div>
+            <div class="sl-sub">WORD MATCH</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <span class="sc-tag">📚 已收录 3000+ 词</span>
+          <h4>像玩游戏一样记单词</h4>
+          <p>单词配图消除闯关，每过一关解锁新词库。小学到考研词汇全覆盖。</p>
+          <div class="sc-stats">
+            <span>🏆 通关率 89%</span>
+            <span>⚡ 每日挑战</span>
+          </div>
+          <a class="sc-action" href="#" onclick="openModal('register');return false;">开始闯关 →</a>
+        </div>
+      </div>
+
+      <!-- Card 3 — AI 语伴 -->
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-scene">
+            <div class="orb"></div><div class="orb"></div>
+          </div>
+          <div class="sc-grid"></div>
+          <div class="sc-scanline"></div>
+          <div class="sc-tech">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <span class="sc-particle">💬</span>
+          <span class="sc-particle">🌐</span>
+          <span class="sc-particle">⚡</span>
+          <div class="sc-figure">
+            <div class="silhouette tall">
+              <div class="glow"></div>
+              <div class="head"></div>
+              <div class="body">
+                <span class="arm left"></span>
+                <span class="arm right"></span>
+                <span class="leg left"></span>
+                <span class="leg right"></span>
+              </div>
+            </div>
+          </div>
+          <span class="sc-badge">🤖 AI 黑科技</span>
+          <div class="sc-scene-label">
+            <div class="sl-title">AI 口语陪练</div>
+            <div class="sl-sub">AI SPEAKING</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <span class="sc-tag">💡 50+ 真实场景</span>
+          <h4>和 AI 模拟真实对话</h4>
+          <p>餐厅点餐、旅行问路、职场面试… AI 实时纠音，告别哑巴英语。</p>
+          <div class="sc-stats">
+            <span>⚡ 实时纠音</span>
+            <span>🎯 场景模拟</span>
+          </div>
+          <a class="sc-action" href="#" onclick="openModal('register');return false;">免费试聊 →</a>
+        </div>
+      </div>
+
+      <!-- Card 4 — 组队合拍 -->
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-scene">
+            <div class="orb"></div><div class="orb"></div>
+          </div>
+          <div class="sc-grid"></div>
+          <div class="sc-scanline"></div>
+          <div class="sc-tech">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <span class="sc-particle">👥</span>
+          <span class="sc-particle">🤝</span>
+          <span class="sc-particle">💪</span>
+          <div class="sc-figure">
+            <div class="silhouette">
+              <div class="glow"></div>
+              <div class="head"></div>
+              <div class="body">
+                <span class="arm left"></span>
+                <span class="arm right"></span>
+                <span class="leg left"></span>
+                <span class="leg right"></span>
+              </div>
+            </div>
+            <div class="silhouette tall" style="margin-left:-6px;">
+              <div class="head"></div>
+              <div class="body">
+                <span class="arm left"></span>
+                <span class="arm right"></span>
+                <span class="leg left"></span>
+                <span class="leg right"></span>
+              </div>
+            </div>
+          </div>
+          <span class="sc-badge">👥 组队</span>
+          <div class="sc-scene-label">
+            <div class="sl-title">和搭子合拍配音</div>
+            <div class="sl-sub">DUO DUBBING</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <span class="sc-tag">👫 已组 5.6k 对</span>
+          <h4>双人分角色配音</h4>
+          <p>邀请好友或随机匹配学习搭子，分角色配音互相纠音，默契度还能升级。</p>
+          <div class="sc-stats">
+            <span>💞 好评率 97%</span>
+            <span>🎭 双人剧本</span>
+          </div>
+          <a class="sc-action" href="#" onclick="openModal('register');return false;">找搭子 →</a>
+        </div>
+      </div>
+
+      <!-- Card 5 — 金曲跟唱 -->
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-scene">
+            <div class="orb"></div><div class="orb"></div>
+          </div>
+          <div class="sc-grid"></div>
+          <div class="sc-scanline"></div>
+          <div class="sc-tech">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <span class="sc-particle">🎵</span>
+          <span class="sc-particle">🎶</span>
+          <span class="sc-particle">🎤</span>
+          <div class="sc-figure">
+            <div class="silhouette" style="transform:translateX(20px);">
+              <div class="glow"></div>
+              <div class="head"></div>
+              <div class="body">
+                <span class="arm left"></span>
+                <span class="arm right"></span>
+                <span class="leg left"></span>
+                <span class="leg right"></span>
+              </div>
+            </div>
+          </div>
+          <span class="sc-badge">🎵 趣味</span>
+          <div class="sc-scene-label">
+            <div class="sl-title">英文金曲跟唱</div>
+            <div class="sl-sub">KARAOKE</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <span class="sc-tag">🔥 本周热门</span>
+          <h4>边唱歌边学英语</h4>
+          <p>跟 Taylor Swift、Adele 热门金曲哼唱，练语感练发音。KTV 也能学英语！</p>
+          <div class="sc-stats">
+            <span>🎵 200+ 金曲</span>
+            <span>🎤 每周更新</span>
+          </div>
+          <a class="sc-action" href="#" onclick="openModal('register');return false;">去唱歌 →</a>
+        </div>
+      </div>
+
+      <!-- Card 6 — 成就系统 -->
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-scene">
+            <div class="orb"></div><div class="orb"></div>
+          </div>
+          <div class="sc-grid"></div>
+          <div class="sc-scanline"></div>
+          <div class="sc-tech">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <span class="sc-particle">🏆</span>
+          <span class="sc-particle">👑</span>
+          <span class="sc-particle">💎</span>
+          <div class="sc-figure">
+            <div class="silhouette tall">
+              <div class="glow"></div>
+              <div class="head"></div>
+              <div class="body">
+                <span class="arm left"></span>
+                <span class="arm right"></span>
+                <span class="leg left"></span>
+                <span class="leg right"></span>
+              </div>
+            </div>
+          </div>
+          <span class="sc-badge">🏅 成就</span>
+          <div class="sc-scene-label">
+            <div class="sl-title">勋章收集系统</div>
+            <div class="sl-sub">ACHIEVEMENTS</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <span class="sc-tag">🎖️ 60+ 勋章等你拿</span>
+          <h4>你的努力值得被看见</h4>
+          <p>打卡、配音、闯关、社交…每解锁一个勋章都有惊喜奖励和专属展示。</p>
+          <div class="sc-stats">
+            <span>👑 绝版限定</span>
+            <span>🎨 专属装扮</span>
+          </div>
+          <a class="sc-action" href="#" onclick="openModal('register');return false;">查看成就 →</a>
+        </div>
+      </div>
+
+      <!-- Card 7 — 月度大赛 -->
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-scene">
+            <div class="orb"></div><div class="orb"></div>
+          </div>
+          <div class="sc-grid"></div>
+          <div class="sc-scanline"></div>
+          <div class="sc-tech">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <span class="sc-particle">⚔️</span>
+          <span class="sc-particle">🔥</span>
+          <span class="sc-particle">🎯</span>
+          <div class="sc-figure">
+            <div class="silhouette tall">
+              <div class="glow"></div>
+              <div class="head"></div>
+              <div class="body">
+                <span class="arm left"></span>
+                <span class="arm right"></span>
+                <span class="leg left"></span>
+                <span class="leg right"></span>
+              </div>
+            </div>
+          </div>
+          <span class="sc-badge">⚡ 限时活动</span>
+          <div class="sc-scene-label">
+            <div class="sl-title">月度配音大赛</div>
+            <div class="sl-sub">MONTHLY CONTEST</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <span class="sc-tag">⏳ 剩 12 天</span>
+          <h4>本月主题：动漫名场面</h4>
+          <p>上传配音作品参赛，赢限定头像框 + VIP 特权，每月不同主题等你挑战。</p>
+          <div class="sc-stats">
+            <span>🏆 大奖等你拿</span>
+            <span>🎭 主题赛</span>
+          </div>
+          <a class="sc-action" href="#" onclick="openModal('register');return false;">立即参赛 →</a>
+        </div>
+      </div>
+
+      <!-- Card 8 — 旅行英语 -->
+      <div class="sc-card">
+        <div class="sc-banner">
+          <div class="sc-scene">
+            <div class="orb"></div><div class="orb"></div>
+          </div>
+          <div class="sc-grid"></div>
+          <div class="sc-scanline"></div>
+          <div class="sc-tech">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <span class="sc-particle">🌍</span>
+          <span class="sc-particle">✈️</span>
+          <span class="sc-particle">🗺️</span>
+          <div class="sc-figure">
+            <div class="silhouette">
+              <div class="glow"></div>
+              <div class="head"></div>
+              <div class="body">
+                <span class="arm left"></span>
+                <span class="arm right"></span>
+                <span class="leg left"></span>
+                <span class="leg right"></span>
+              </div>
+            </div>
+          </div>
+          <span class="sc-badge">🌏 情景实战</span>
+          <div class="sc-scene-label">
+            <div class="sl-title">旅行英语模拟</div>
+            <div class="sl-sub">TRAVEL ENGLISH</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <span class="sc-tag">🗺️ 20+ 场景覆盖</span>
+          <h4>出国旅游再也不慌</h4>
+          <p>机场、酒店、餐厅全流程英语对话模拟，实用句型随学随用。</p>
+          <div class="sc-stats">
+            <span>✈️ 实用至上</span>
+            <span>⭐ 好评 4.9</span>
+          </div>
+          <a class="sc-action" href="#" onclick="openModal('register');return false;">开始模拟 →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="sc-dots" id="scDots"></div>
+</section>
+
+<!-- Trusted -->
+<div class="trusted">
+  <p>— 已有这些学校的同学在使用 —</p>
+  <div class="trusted-logos">
+    <span>🎓 北京大学</span>
+    <span>🎓 复旦大学</span>
+    <span>🎓 上海交大</span>
+    <span>🎓 浙江大学</span>
+    <span>🎓 南京大学</span>
+  </div>
+</div>
+
+<!-- Features -->
+<section id="features">
+  <div class="section-center">
+    <span class="section-tag">🎮 核心玩法</span>
+    <h2 class="section-title">学英语和打游戏一样上瘾</h2>
+    <p class="section-desc">拒绝枯燥刷题，用你喜欢的所有方式练口语、学英语。</p>
+  </div>
+  <div class="features-grid">
+    <div class="f-card">
+      <div class="f-icon c1">🎬</div>
+      <h4>影视配音</h4>
+      <p>给喜欢的动漫电影配音，分句跟读，自动纠音，越配越上瘾</p>
+    </div>
+    <div class="f-card">
+      <div class="f-icon c2">🤖</div>
+      <h4>AI 口语陪练</h4>
+      <p>24小时AI语伴，情景对话 + 实时纠音，再也不怕开口说</p>
+    </div>
+    <div class="f-card">
+      <div class="f-icon c3">🧩</div>
+      <h4>趣味闯关</h4>
+      <p>单词消消乐、语法拼图、听力填空，通关就把知识记住了</p>
+    </div>
+    <div class="f-card">
+      <div class="f-icon c4">🏆</div>
+      <h4>成就收集</h4>
+      <p>打卡勋章、配音达人、闯关王者… 集齐全套成就感满满</p>
+    </div>
+    <div class="f-card">
+      <div class="f-icon c5">👥</div>
+      <h4>组队合拍</h4>
+      <p>和好友一起配音、PK、组队闯关，学习不再是一个人的事</p>
+    </div>
+    <div class="f-card">
+      <div class="f-icon c6">📊</div>
+      <h4>成长档案</h4>
+      <p>自动记录每次进步，发音曲线、能力看板，成长清晰可见</p>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing / Membership -->
+<section id="pricing" class="pricing">
+  <div class="section-center">
+    <span class="section-tag">💎 会员特权</span>
+    <h2 class="section-title">免费也能学，会员学得更爽</h2>
+    <p class="section-desc">零焦虑学习是底线，会员让你解锁更多玩法、加速成长。</p>
+  </div>
+  <div class="pricing-grid">
+    <!-- Free -->
+    <div class="p-card">
+      <div class="p-badge free">🎁 免费版</div>
+      <h3>自由学</h3>
+      <div class="p-sub">零门槛开始学习</div>
+      <div class="p-price"><span class="currency">¥</span>0 <span class="period">/ 永久</span></div>
+      <div class="p-original">&nbsp;</div>
+      <ul class="p-features">
+        <li><span class="check">✅</span> 基础配音素材（入门层）</li>
+        <li><span class="check">✅</span> 新手闯关题库</li>
+        <li><span class="check">✅</span> 社区浏览 & 基础互动</li>
+        <li><span class="check">✅</span> 每日 1 次 AI 纠音</li>
+        <li><span class="check">✅</span> 60级等级成长体系</li>
+        <li><span class="check">✅</span> 加入公会 & 好友绑定</li>
+        <li><span class="cross" style="color:#ddd;">✗</span> 高级配音素材</li>
+        <li><span class="cross" style="color:#ddd;">✗</span> 去广告 & 加速学习</li>
+      </ul>
+      <button class="p-btn outline" onclick="openModal('register')">🎮 免费注册</button>
+    </div>
+
+    <!-- Monthly VIP -->
+    <div class="p-card featured">
+      <div class="p-badge vip">🔥 VIP 月度会员</div>
+      <h3>VIP 月卡</h3>
+      <div class="p-sub">最适合入门，随时可取消</div>
+      <div class="p-price"><span class="currency">¥</span>29 <span class="period">/ 月</span></div>
+      <div class="p-original">原价 ¥49</div>
+      <ul class="p-features">
+        <li><span class="check">✅</span> 全层级配音素材解锁</li>
+        <li><span class="check">✅</span> 无限次 AI 纠音</li>
+        <li><span class="check">✅</span> 专属 VIP 头像框 & 标识</li>
+        <li><span class="check">✅</span> 学习加速 ×1.5（经验加成）</li>
+        <li><span class="check">✅</span> 完全去广告</li>
+        <li><span class="check">✅</span> 每月 500 金币赠送</li>
+        <li><span class="check">✅</span> 专属客服优先响应</li>
+        <li><span class="check">✅</span> 高级闯关题库解锁</li>
+      </ul>
+      <button class="p-btn primary" onclick="openPayment('vip_monthly')">💎 立即开通 ¥29/月</button>
+    </div>
+
+    <!-- Yearly PRO -->
+    <div class="p-card">
+      <div class="p-badge pro">👑 PRO 年度会员</div>
+      <h3>PRO 年卡</h3>
+      <div class="p-sub">最划算，每天不到 1 块钱</div>
+      <div class="p-price"><span class="currency">¥</span>199 <span class="period">/ 年</span></div>
+      <div class="p-original">原价 ¥348 <span style="color:var(--coral);font-weight:700;margin-left:8px;">省 ¥149</span></div>
+      <ul class="p-features">
+        <li><span class="check">✅</span> VIP 月卡全部权益</li>
+        <li><span class="check">✅</span> 学习加速 ×2.0（经验翻倍）</li>
+        <li><span class="check">✅</span> 每月 1200 金币赠送</li>
+        <li><span class="check">✅</span> 绝版限定装扮 & 勋章</li>
+        <li><span class="check">✅</span> 作品首页推荐曝光</li>
+        <li><span class="check">✅</span> 创建公会特权</li>
+        <li><span class="check">✅</span> 内容共创权限（大神认证）</li>
+        <li><span class="check">✅</span> 年度限定专属称号</li>
+      </ul>
+      <button class="p-btn primary" onclick="openPayment('pro_yearly')">👑 升级 PRO ¥199/年</button>
+    </div>
+  </div>
+</section>
+
+<!-- Coins System -->
+<section class="coins-section">
+  <div class="section-center">
+    <span class="section-tag">🪙 金币系统</span>
+    <h2 class="section-title">赚金币，换好物</h2>
+    <p class="section-desc">每日打卡、闯关、社交互动都能赚金币，免费兑换各种道具权益。</p>
+  </div>
+  <div class="coins-grid">
+    <div class="coin-card">
+      <div class="cc-icon">🔥</div>
+      <div class="cc-value">+50</div>
+      <div class="cc-label">每日口语打卡</div>
+      <div class="cc-desc">每日首次打卡获得基础金币</div>
+    </div>
+    <div class="coin-card">
+      <div class="cc-icon">🎬</div>
+      <div class="cc-value">+30</div>
+      <div class="cc-label">发布配音作品</div>
+      <div class="cc-desc">每次发布优质配音作品奖励</div>
+    </div>
+    <div class="coin-card">
+      <div class="cc-icon">❤️</div>
+      <div class="cc-value">+10</div>
+      <div class="cc-label">点赞互动</div>
+      <div class="cc-desc">每日点赞、评论他人作品</div>
+    </div>
+    <div class="coin-card">
+      <div class="cc-icon">📅</div>
+      <div class="cc-value">+100</div>
+      <div class="cc-label">连续打卡 7 天</div>
+      <div class="cc-desc">每周全勤额外金币奖励</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:32px;">
+    <div style="display:inline-block;background:rgba(255,199,95,0.1);border-radius:16px;padding:20px 32px;border:1px solid rgba(255,199,95,0.2);max-width:600px;">
+      <div style="font-size:14px;color:var(--gray);margin-bottom:8px;">🎯 金币可以兑换：</div>
+      <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap;font-size:14px;font-weight:600;">
+        <span>🎨 限定头像框</span>
+        <span>📖 高阶学习素材</span>
+        <span>🎫 额外投票券</span>
+        <span>⚡ 经验加速道具</span>
+        <span>💬 专属聊天气泡</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <div class="cta-floats">
+    <span>🌟</span><span>🎯</span><span>🚀</span><span>💪</span>
+  </div>
+  <h2>现在就加入英语小镇</h2>
+  <p>50,000+ 学友在这里边玩边学。<br>不用再一个人硬扛学习的孤独。</p>
+  <button class="btn-primary" onclick="openModal('register')">🎮 免费开始学习 →</button>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="links">
+    <a href="#features">特色玩法</a>
+    <a href="#pricing">会员特权</a>
+    <a href="#" onclick="openModal('login');return false;">登录</a>
+    <a href="#" onclick="openModal('register');return false;">注册</a>
+  </div>
+  <p>🎮 英语小镇 — 边玩边学，有人陪伴</p>
+</footer>
+
+<!-- ===== LOGIN / REGISTER MODAL ===== -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="authContent"></div>
+  </div>
+</div>
+
+<!-- ===== PAYMENT MODAL ===== -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal" style="max-width:480px;">
+    <button class="modal-close" onclick="closePayment()">✕</button>
+    <div id="paymentContent"></div>
+  </div>
+</div>
+
+<script>
+  // ===== Nav Scroll =====
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+
+  // ===== Mobile Toggle =====
+  document.getElementById('mobileToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // ===== Toast =====
+  let toastTimer;
+  function showToast(msg, emoji = '🎉') {
+    const t = document.getElementById('toast');
+    t.textContent = `${emoji} ${msg}`;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  // ===== Auth Modal =====
+  function openModal(type) {
+    document.getElementById('authModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (type === 'login') renderLogin();
+    else renderRegister();
+  }
+  function closeModal() {
+    document.getElementById('authModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function renderLogin() {
+    document.getElementById('authContent').innerHTML = `
+      <h2>👋 欢迎回来</h2>
+      <div class="modal-sub">登录继续你的英语进阶之旅</div>
+      <div class="field">
+        <label>邮箱 / 手机号</label>
+        <input type="text" placeholder="输入邮箱或手机号" id="loginEmail">
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input type="password" placeholder="输入密码" id="loginPassword">
+      </div>
+      <button class="modal-btn" onclick="handleLogin()">🔓 登录</button>
+      <div class="divider">或</div>
+      <div class="social-btns">
+        <button onclick="showToast('微信登录功能开发中','🚧')">🔵 WeChat</button>
+        <button onclick="showToast('QQ登录功能开发中','🚧')">🐧 QQ</button>
+        <button onclick="showToast('Apple登录功能开发中','🚧')">🍎 Apple</button>
+      </div>
+      <div class="modal-switch">还没有账号？<a onclick="renderRegister()">免费注册 →</a></div>
+    `;
+  }
+
+  function renderRegister() {
+    document.getElementById('authContent').innerHTML = `
+      <h2>🎮 加入英语小镇</h2>
+      <div class="modal-sub">免费注册，立即开始你的游戏化学习之旅</div>
+      <div class="field">
+        <label>昵称</label>
+        <input type="text" placeholder="给你的学习角色起个名字" id="regName">
+      </div>
+      <div class="field">
+        <label>邮箱</label>
+        <input type="email" placeholder="输入邮箱地址" id="regEmail">
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input type="password" placeholder="至少 6 位密码" id="regPassword">
+      </div>
+      <button class="modal-btn" onclick="handleRegister()">🎮 免费注册</button>
+      <div class="divider">或</div>
+      <div class="social-btns">
+        <button onclick="showToast('微信登录功能开发中','🚧')">🔵 WeChat</button>
+        <button onclick="showToast('QQ登录功能开发中','🚧')">🐧 QQ</button>
+        <button onclick="showToast('Apple登录功能开发中','🚧')">🍎 Apple</button>
+      </div>
+      <div class="modal-switch">已有账号？<a onclick="renderLogin()">去登录 →</a></div>
+    `;
+  }
+
+  function handleLogin() {
+    const email = document.getElementById('loginEmail')?.value;
+    const pwd = document.getElementById('loginPassword')?.value;
+    if (!email || !pwd) { showToast('请填写邮箱和密码','⚠️'); return; }
+    showToast('登录成功！继续你的学习之旅 🎉','🎉');
+    closeModal();
+  }
+
+  function handleRegister() {
+    const name = document.getElementById('regName')?.value;
+    const email = document.getElementById('regEmail')?.value;
+    const pwd = document.getElementById('regPassword')?.value;
+    if (!name || !email || !pwd) { showToast('请填写所有信息','⚠️'); return; }
+    if (pwd.length < 6) { showToast('密码至少 6 位','⚠️'); return; }
+    showToast(`🎉 欢迎加入，${name}！赠送 100 金币`, '🎉');
+    closeModal();
+  }
+
+  // Close modal on overlay click
+  document.getElementById('authModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+
+  // ===== Payment Modal =====
+  const plans = {
+    vip_monthly: { name: 'VIP 月度会员', price: '¥29/月', original: '¥49', desc: '最适合入门，随时可取消' },
+    pro_yearly: { name: 'PRO 年度会员', price: '¥199/年', original: '¥348', desc: '最划算，每天不到 1 块钱，省 ¥149' }
+  };
+
+  function openPayment(plan) {
+    const p = plans[plan];
+    document.getElementById('paymentModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('paymentContent').innerHTML = `
+      <h2>💎 确认开通</h2>
+      <div class="modal-sub">选择支付方式完成开通</div>
+      <div style="background:var(--cream);border-radius:14px;padding:16px;margin-bottom:20px;">
+        <div style="font-weight:700;font-size:18px;">${p.name}</div>
+        <div style="font-size:14px;color:var(--gray);">${p.desc}</div>
+        <div style="margin-top:8px;">
+          <span style="font-size:28px;font-weight:900;color:var(--purple);">${p.price}</span>
+          <span style="text-decoration:line-through;color:#bbb;margin-left:8px;font-size:14px;">${p.original}</span>
+        </div>
+      </div>
+      <div class="payment-options">
+        <div class="payment-option selected" onclick="selectPayment(this)">
+          <span class="po-icon">💳</span>
+          <div class="po-info">
+            <div class="po-name">微信支付</div>
+            <div class="po-desc">推荐微信用户</div>
+          </div>
+          <span class="po-price">${p.price}</span>
+        </div>
+        <div class="payment-option" onclick="selectPayment(this)">
+          <span class="po-icon">🅰️</span>
+          <div class="po-info">
+            <div class="po-name">支付宝</div>
+            <div class="po-desc">推荐支付宝用户</div>
+          </div>
+          <span class="po-price">${p.price}</span>
+        </div>
+        <div class="payment-option" onclick="selectPayment(this)">
+          <span class="po-icon">🍎</span>
+          <div class="po-info">
+            <div class="po-name">Apple Pay</div>
+            <div class="po-desc">苹果用户专用</div>
+          </div>
+          <span class="po-price">${p.price}</span>
+        </div>
+      </div>
+      <button class="modal-btn" onclick="handlePayment('${plan}')">💎 确认支付 ${p.price}</button>
+      <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--gray);">
+        🔒 支付信息已加密 · 随时可取消自动续费
+      </div>
+    `;
+  }
+
+  function selectPayment(el) {
+    document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function closePayment() {
+    document.getElementById('paymentModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function handlePayment(plan) {
+    const names = { vip_monthly: 'VIP 月度会员', pro_yearly: 'PRO 年度会员' };
+    showToast(`🎉 ${names[plan]}开通成功！即刻生效`, '🎉');
+    closePayment();
+  }
+
+  document.getElementById('paymentModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closePayment();
+  });
+
+  // ===== Hero Interactive =====
+  let level = 12;
+  let xp = 495;
+  const maxXP = 800;
+  let coins = 128;
+
+  const levelData = [
+    { min: 1, max: 10, title: '萌新学语期', quote: '零基础入门' },
+    { min: 11, max: 20, title: '清音进阶期', quote: '日常短句口语' },
+    { min: 21, max: 30, title: '熟语精进期', quote: '发音地道' },
+    { min: 31, max: 40, title: '畅言突破期', quote: '自由表达' },
+    { min: 41, max: 50, title: '精通演说期', quote: '流利地道' },
+    { min: 51, max: 60, title: '语言宗师期', quote: '终极大神' },
+  ];
+
+  function getLevelInfo(lv) {
+    return levelData.find(d => lv >= d.min && lv <= d.max) || levelData[0];
+  }
+
+  function updateHero() {
+    const pct = Math.min(100, (xp / maxXP) * 100);
+    document.getElementById('heroXpFill').style.width = pct + '%';
+    document.getElementById('heroXpText').textContent = `${xp} / ${maxXP} XP`;
+    document.getElementById('heroLevel').textContent = level;
+    const info = getLevelInfo(level);
+    document.getElementById('heroLevelTitle').textContent = info.title;
+    document.getElementById('heroCoins').textContent = coins;
+    document.getElementById('navCoins').textContent = coins;
+  }
+
+  document.getElementById('heroActionBtn').addEventListener('click', function() {
+    if (this.disabled) return;
+    this.disabled = true;
+    const gain = 50 + Math.floor(Math.random() * 20);
+    xp += gain;
+    coins += 10;
+    showToast(`🎤 +${gain}XP  +10金币！`);
+
+    if (xp >= maxXP) {
+      level++;
+      xp = xp - maxXP;
+      setTimeout(() => showToast(`🎊 升级！Lv.${level}！解锁新权益`, '🎊'), 500);
+    }
+
+    updateHero();
+    setTimeout(() => { this.disabled = false; }, 1000);
+  });
+
+  updateHero();
+
+  // ===== Smooth Scroll =====
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const target = document.querySelector(id);
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // ===== Escape key =====
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeModal(); closePayment(); }
+  });
+
+  // ===== Showcase Carousel =====
+  const track = document.getElementById('showcaseTrack');
+  const dotsContainer = document.getElementById('scDots');
+  const cards = track?.querySelectorAll('.sc-card');
+
+  if (track && cards?.length) {
+    // Create dots
+    const numPages = Math.ceil(cards.length / (window.innerWidth > 1024 ? 3 : window.innerWidth > 640 ? 2 : 1));
+    for (let i = 0; i < numPages; i++) {
+      const dot = document.createElement('button');
+      dot.addEventListener('click', () => {
+        const card = cards[Math.min(i * (window.innerWidth > 1024 ? 3 : window.innerWidth > 640 ? 2 : 1), cards.length - 1)];
+        card?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+      });
+      dotsContainer.appendChild(dot);
+    }
+
+    function updateDots() {
+      const scrollLeft = track.scrollLeft;
+      const cardWidth = cards[0].offsetWidth + 16;
+      const idx = Math.round(scrollLeft / cardWidth);
+      const dots = dotsContainer.querySelectorAll('button');
+      const pageSize = window.innerWidth > 1024 ? 3 : window.innerWidth > 640 ? 2 : 1;
+      const activeIdx = Math.min(Math.floor(idx / pageSize), dots.length - 1);
+      dots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+    }
+
+    track.addEventListener('scroll', updateDots);
+    window.addEventListener('resize', () => {
+      dotsContainer.innerHTML = '';
+      const n = Math.ceil(cards.length / (window.innerWidth > 1024 ? 3 : window.innerWidth > 640 ? 2 : 1));
+      for (let i = 0; i < n; i++) {
+        const dot = document.createElement('button');
+        dot.addEventListener('click', () => {
+          const card = cards[Math.min(i * (window.innerWidth > 1024 ? 3 : window.innerWidth > 640 ? 2 : 1), cards.length - 1)];
+          card?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+        });
+        dotsContainer.appendChild(dot);
+      }
+      updateDots();
+    });
+    updateDots();
+
+    // Drag to scroll
+    let isDown = false, startX, scrollLeft;
+    track.addEventListener('mousedown', (e) => {
+      isDown = true;
+      track.classList.add('dragging');
+      startX = e.pageX - track.offsetLeft;
+      scrollLeft = track.scrollLeft;
+    });
+    track.addEventListener('mouseleave', () => {
+      isDown = false;
+      track.classList.remove('dragging');
+    });
+    track.addEventListener('mouseup', () => {
+      isDown = false;
+      track.classList.remove('dragging');
+    });
+    track.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - track.offsetLeft;
+      const walk = (x - startX) * 1.5;
+      track.scrollLeft = scrollLeft - walk;
+    });
+  }
+
+  function scrollShowcase(dir) {
+    const t = document.getElementById('showcaseTrack');
+    if (!t) return;
+    const cw = t.querySelector('.sc-card')?.offsetWidth || 300;
+    t.scrollBy({ left: dir * (cw + 16), behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
